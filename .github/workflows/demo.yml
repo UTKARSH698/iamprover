@@ -13,8 +13,8 @@ jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - run: pip install .
@@ -27,7 +27,7 @@ jobs:
           go install github.com/charmbracelet/vhs@latest
       - name: Render tape
         run: ~/go/bin/vhs demo/demo.tape
-      - uses: stefanzweifel/git-auto-commit-action@v5
+      - uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "Render README demo GIF [skip ci]"
           file_pattern: demo/demo.gif
